@@ -1,106 +1,55 @@
 <!DOCTYPE html>
-<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Заказ</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        label {
-            display: block;
-            margin-top: 10px;
-        }
-
-        input {
-            display: block;
-            width: 250px;
-            padding: 7px;
-        }
-
-        table {
-            margin-top: 20px;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            border: 1px solid black;
-            padding: 8px;
-        }
+        label { display: block; margin-top: 10px; }
+        input { display: block; width: 250px; padding: 7px; }
+        table { margin-top: 20px; border-collapse: collapse; }
+        th, td { border: 1px solid black; padding: 8px; }
     </style>
 </head>
 <body>
     <div class="my_menu">
         <script src="menu.js"></script>
     </div>
-
     <h1>Заказ</h1>
-
-    <form id="orderForm">
-        <label for="buyer">Покупатель:</label>
-        <input type="text" id="buyer" required>
-
-        <label for="date">Дата:</label>
-        <input type="date" id="date" required>
-
-        <label for="product">Товар:</label>
-        <input type="text" id="product" required>
-
-        <label for="price">Цена:</label>
-        <input type="number" id="price" min="0" step="0.01" required>
-
-        <label for="quantity">Количество:</label>
-        <input type="number" id="quantity" min="1" step="1" required>
-
+    <form id="formaZakaza">
+        <label>Покупатель: <input id="pokupatel" required></label>
+        <label>Дата: <input id="data" required></label>
+        <label>Товар: <input id="tovar" required></label>
+        <label>Цена: <input id="cena" required></label>
+        <label>Количество: <input id="kolichestvo" required></label>
         <br>
         <button type="submit">Показать заказ</button>
     </form>
-
-    <div id="result" hidden>
-        <h2>Данные заказа</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>Покупатель</th>
-                    <th>Дата</th>
-                    <th>Товар</th>
-                    <th>Цена</th>
-                    <th>Количество</th>
-                </tr>
-            </thead>
-            <tbody id="orderRow"></tbody>
-        </table>
-        <h2 id="total"></h2>
-    </div>
-
+    <h2>Список заказов</h2>
+    <table>
+        <tr>
+            <th>Покупатель</th><th>Дата</th><th>Товар</th>
+            <th>Цена</th><th>Количество</th><th>Сумма</th>
+        </tr>
+        <tbody id="spisokZakazov"></tbody>
+    </table>
     <script>
-        document.getElementById("orderForm").addEventListener("submit", function(event) {
-            event.preventDefault();
-
-            var buyer = document.getElementById("buyer").value;
-            var date = document.getElementById("date").value;
-            var product = document.getElementById("product").value;
-            var price = Number(document.getElementById("price").value);
-            var quantity = Number(document.getElementById("quantity").value);
-            var total = price * quantity;
-
-            var row = document.getElementById("orderRow");
-            row.innerHTML = "";
-
-            var values = [buyer, date, product,
-                price.toLocaleString("ru-RU", {minimumFractionDigits: 2}), quantity];
-
-            for (var i = 0; i < values.length; i++) {
-                var cell = document.createElement("td");
-                cell.textContent = values[i];
-                row.appendChild(cell);
+        document.getElementById("formaZakaza").onsubmit = function(sobytie) {
+            sobytie.preventDefault();
+            var pokupatel = document.getElementById("pokupatel").value;
+            var data = document.getElementById("data").value;
+            var tovar = document.getElementById("tovar").value;
+            var cena = parseFloat(document.getElementById("cena").value.replace(",", "."));
+            var kolichestvo = Number(document.getElementById("kolichestvo").value);
+            if (isNaN(cena) || isNaN(kolichestvo) || cena < 0 || kolichestvo < 1) {
+                alert("Проверьте цену и количество!");
+                return;
             }
-
-            document.getElementById("total").textContent =
-                "Общая стоимость заказа: " +
-                total.toLocaleString("ru-RU", {minimumFractionDigits: 2, maximumFractionDigits: 2});
-
-            document.getElementById("result").hidden = false;
-        });
+            var stroka = document.getElementById("spisokZakazov").insertRow();
+            var znacheniya = [pokupatel, data, tovar, cena, kolichestvo, (cena * kolichestvo).toFixed(2)];
+            for (var znachenie of znacheniya) {
+                stroka.insertCell().textContent = znachenie;
+            }
+            this.reset();
+        };
     </script>
 </body>
 </html>
