@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<html lang="ru">
 <head>
     <title>Заказ</title>
     <link rel="stylesheet" href="style.css">
@@ -13,7 +14,9 @@
     <div class="my_menu">
         <script src="menu.js"></script>
     </div>
+
     <h1>Заказ</h1>
+
     <form id="formaZakaza">
         <label>Покупатель: <input id="pokupatel" required></label>
         <label>Дата: <input id="data" required></label>
@@ -23,31 +26,53 @@
         <br>
         <button type="submit">Показать заказ</button>
     </form>
+
     <h2>Список заказов</h2>
+
     <table>
         <tr>
-            <th>Покупатель</th><th>Дата</th><th>Товар</th>
-            <th>Цена</th><th>Количество</th><th>Сумма</th>
+            <th>Покупатель</th>
+            <th>Дата</th>
+            <th>Товар</th>
+            <th>Цена</th>
+            <th>Количество</th>
+            <th>Сумма</th>
         </tr>
         <tbody id="spisokZakazov"></tbody>
     </table>
+
+    <h2 id="obshayaSumma">Общая стоимость всех заказов: 0.00</h2>
+
     <script>
+        var obshayaSumma = 0;
+
         document.getElementById("formaZakaza").onsubmit = function(sobytie) {
             sobytie.preventDefault();
+
             var pokupatel = document.getElementById("pokupatel").value;
             var data = document.getElementById("data").value;
             var tovar = document.getElementById("tovar").value;
             var cena = parseFloat(document.getElementById("cena").value.replace(",", "."));
             var kolichestvo = Number(document.getElementById("kolichestvo").value);
-            if (isNaN(cena) || isNaN(kolichestvo) || cena < 0 || kolichestvo < 1) {
+
+            if (isNaN(cena) || isNaN(kolichestvo) || cena < 0 || kolichestvo < 1 || !Number.isInteger(kolichestvo)) {
                 alert("Проверьте цену и количество!");
                 return;
             }
+
+            var itog = cena * kolichestvo;
+            obshayaSumma += itog;
+
             var stroka = document.getElementById("spisokZakazov").insertRow();
-            var znacheniya = [pokupatel, data, tovar, cena, kolichestvo, (cena * kolichestvo).toFixed(2)];
+            var znacheniya = [pokupatel, data, tovar, cena.toFixed(2), kolichestvo, itog.toFixed(2)];
+
             for (var znachenie of znacheniya) {
                 stroka.insertCell().textContent = znachenie;
             }
+
+            document.getElementById("obshayaSumma").textContent =
+                "Общая стоимость всех заказов: " + obshayaSumma.toFixed(2);
+
             this.reset();
         };
     </script>
