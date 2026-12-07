@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Тест по информатике</title>
+</head>
+<body>
+    <div class="my_menu">
+        <script src="menu.js"></script>
+    </div>
+
+    <main class="task-page">
+        <h1>Тест по теме «Информатика и информация»</h1>
+        <p>Ответь на вопросы и нажми кнопку «Проверить ответы».</p>
+
+        <form id="quizForm" class="quiz-form" novalidate>
+            <label for="studentName"><strong>Твоё имя:</strong></label>
+            <input type="text" id="studentName" name="studentName" placeholder="Введите имя" required>
+
+            <fieldset>
+                <legend>1. Любимая программа по созданию html страниц у Алексея Сергеевича?</legend>
+                <label><input type="radio" name="q1" value="a" required> Visio</label>
+                <label><input type="radio" name="q1" value="b"> FrontPage</label>
+                <label><input type="radio" name="q1" value="c"> Movavi</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>2. Мои любимые предметы (2 варианта)</legend>
+                <label><input type="checkbox" name="q2" value="keyboard"> Веб-Разработка</label>
+                <label><input type="checkbox" name="q2" value="mouse"> Обеденная перемена</label>
+                <label><input type="checkbox" name="q2" value="monitor"> БдСМ</label>
+                <label><input type="checkbox" name="q2" value="printer"> Физкультура</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>3. Лучший певец педа!</legend>
+                <label><input type="radio" name="q3" value="4" required> Альберт</label>
+                <label><input type="radio" name="q3" value="8"> Никита</label>
+                <label><input type="radio" name="q3" value="16"> Седов</label>
+            </fieldset>
+
+            <fieldset>
+                <legend>4. Моя любимая машина (Марка)</legend>
+                <input type="text" id="q4" name="q4" placeholder="Твой ответ" required>
+            </fieldset>
+
+            <button type="submit">Проверить ответы</button>
+            <button type="reset">Очистить форму</button>
+        </form>
+
+        <div id="quizResult" class="quiz-result" aria-live="polite" style="display:none"></div>
+    </main>
+
+    <script src="test.js?v=3"></script>
+</body>
+</html>
