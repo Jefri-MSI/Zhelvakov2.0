@@ -1,5 +1,7 @@
 document.write(
     '<a href="index.html">Главная</a>' +
+    '<a href="slideshow.html">Слайд-шоу</a>' +
+    '<a href="test.html">Тест по информатике</a>' +
     '<a href="Таблицы.html">Таблицы</a>' +
     '<a href="Tablica.html">Таблицы 2</a>' +
     '<a href="Формы.html">Формы</a>' +
@@ -18,7 +20,5 @@ document.write(
     '<a href="16.11.html">16/11</a>' +
     '<a href="svetofor-manual.html">23/11</a>' +
     '<a href="svetofor-auto.html">23/11 автоматический</a>' +
-    '<a href="zakaz.html">30/11 автоматический</a>' +
-    '<a href="slideshow.html">Слайд-шоу</a>' +
-    '<a href="test.html">Тест по информатике</a>' 
+    '<a href="zakaz.html">30/11 автоматический</a>'
 );
