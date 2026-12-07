@@ -18,5 +18,7 @@ document.write(
     '<a href="16.11.html">16/11</a>' +
     '<a href="svetofor-manual.html">23/11</a>' +
     '<a href="svetofor-auto.html">23/11 автоматический</a>' +
-    '<a href="zakaz.html">30/11 автоматический</a>'
+    '<a href="zakaz.html">30/11 автоматический</a>' +
+    '<a href="slideshow.html">Слайд-шоу</a>' +
+    '<a href="test.html">Тест по информатике</a>' +
 );
