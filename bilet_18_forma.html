@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запись на приём</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        form {
+            max-width: 420px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .row div {
+            width: 50%;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 25px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        h2 {
+            margin-top: 20px;
+        }
+
+        #result {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="my_menu">
+    <script src="menu.js"></script>
+</div>
+
+<h1>Book Appointment</h1>
+
+<form id="bookingForm">
+
+    <label>Full Name</label>
+    <input type="text" id="name" placeholder="Full Name" required>
+
+    <label>Phone Number</label>
+    <input type="tel" id="phone" placeholder="Enter your phone number" required>
+
+    <label>Email Address</label>
+    <input type="email" id="email" placeholder="Enter your email" required>
+
+    <div class="row">
+        <div>
+            <label>Date</label>
+            <input type="date" id="date" required>
+        </div>
+
+        <div>
+            <label>Time</label>
+            <input type="time" id="time" required>
+        </div>
+    </div>
+
+    <h2>Address Details</h2>
+
+    <div class="row">
+        <div>
+            <input type="text" id="area" placeholder="Enter area" required>
+        </div>
+
+        <div>
+            <input type="text" id="city" placeholder="Enter city" required>
+        </div>
+    </div>
+
+    <div class="row">
+        <div>
+            <input type="text" id="state" placeholder="Enter state" required>
+        </div>
+
+        <div>
+            <input type="text" id="postcode" placeholder="Post Code" required>
+        </div>
+    </div>
+
+    <button type="submit">Book Appointment</button>
+
+</form>
+
+<p id="result"></p>
+
+<script>
+    var form = document.getElementById("bookingForm");
+
+    form.onsubmit = function(event) {
+        event.preventDefault();
+
+        var name = document.getElementById("name").value;
+
+        document.getElementById("result").textContent =
+            "Appointment booked for " + name;
+    };
+</script>
+
+</body>
+</html>
